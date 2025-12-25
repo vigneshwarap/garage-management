@@ -1,0 +1,38 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/garage_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10  # Optional: Configure connection pool size (default 10)
+
+  jpa:
+    hibernate:
+      ddl-auto: none   # Options: update, create, validate, none (choose based on your needs)
+    show-sql: true       # Prints SQL queries to the console (for debugging)
+    properties:
+      hibernate:
+        format_sql: true  # Formats SQL queries for better readability
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+  jackson:
+    serialization:
+      INDENT_OUTPUT: true    # Optional: Formats JSON responses (useful for debugging)
+
+  application:
+    name: garage-management-app
+
+logging:
+  level:
+    org.flywaydb: INFO   # Set Flyway logging level to DEBUG
+    org.springframework.web: INFO   # Optional: For debugging Spring Web
+    root: INFO   # Default logging level for other classes
+    org.springframework.boot.autoconfigure: INFO
+
+
